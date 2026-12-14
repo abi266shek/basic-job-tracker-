@@ -1,10 +1,13 @@
 import streamlit as st
 import pandas as pd
 from datetime import date
-import database
+from config import settings
+from src import database
 
-st.set_page_config(page_title="Basic Job Tracker", page_icon="📋", layout="wide")
+st.set_page_config(page_title=settings.APP_TITLE, page_icon="📋", layout="wide")
 database.initialize()
+if settings.STYLE_PATH.exists():
+    st.markdown(f"<style>{settings.STYLE_PATH.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 st.title("📋 Basic Job Tracker")
 st.caption("Create, assign, organize, and track tasks in one place.")
@@ -36,7 +39,7 @@ with st.expander("➕ Create a task", expanded=not bool(len(df))):
                 st.rerun()
 
 st.subheader("Task list")
-status_filter = st.selectbox("Filter by status", ["All", "Pending", "In Progress", "Completed"])
+status_filter = st.selectbox("Filter by status", ["All", *settings.STATUSES])
 shown = df if status_filter == "All" else df[df.status == status_filter]
 if shown.empty:
     st.info("No tasks to display. Create your first task above.")
@@ -57,7 +60,7 @@ else:
         new_assignee = st.text_input("Assigned to", value=current["assignee"] or "")
         parsed_due = date.fromisoformat(current["due_date"]) if current["due_date"] else date.today()
         new_due = st.date_input("Due date", value=parsed_due)
-        statuses = ["Pending", "In Progress", "Completed"]
+        statuses = settings.STATUSES
         new_status = st.selectbox("Status", statuses, index=statuses.index(current["status"]))
         save = st.form_submit_button("Save changes", type="primary")
         if save:

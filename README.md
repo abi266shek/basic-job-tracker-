@@ -30,11 +30,25 @@ Open the local URL printed by Streamlit (usually http://localhost:8501).
 ## Repository structure
 ```text
 basic-job-tracker/
-├── app.py
-├── database.py
+├── app.py                 # Streamlit user interface
+├── assets/                # CSS used by the UI
+├── config/                # Settings (paths, statuses)
+├── data/                  # SQLite database is generated here at runtime
+├── docs/                  # Architecture and usage notes
+├── scripts/               # Optional sample-data seeding script
+├── sql/                   # Database schema
+├── src/                   # Database access code
+├── tests/                 # Unit tests (pytest)
 ├── requirements.txt
-├── README.md
-└── data/             # SQLite database is generated here at runtime
+├── pytest.ini
+├── LICENSE
+└── README.md
+```
+
+## Tests
+```bash
+pip install pytest
+python -m pytest
 ```
 
 ## Notes
